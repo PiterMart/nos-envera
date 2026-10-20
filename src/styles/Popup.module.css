@@ -1,16 +1,14 @@
 .popupContainer {
   position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  bottom: 2rem;
+  right: 2rem;
   z-index: 99999999 !important;
-  width: 90%;
-  max-width: 336px;
+  width: 170px;
+  max-width: 35vw;
   background: transparent;
   pointer-events: auto;
   opacity: 0;
-  animation: fadeInCenter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  border-radius: var(--border-radius, 8px);
+  animation: fadeInCorner 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   overflow: visible;
 }
 
@@ -19,71 +17,112 @@
   width: 100%;
   height: auto;
   position: relative;
-  border-radius: var(--border-radius, 8px);
-  overflow: hidden;
+  overflow: visible;
   line-height: 0;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.16));
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+}
+
+.imageWrapper:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.26));
 }
 
 .popupImage {
   width: 100%;
   height: auto;
   object-fit: contain;
-  transition: transform 0.3s ease;
+  display: block;
+  animation: idleScale 3s ease-in-out infinite;
+  transform-origin: center center;
 }
 
-.popupImage:hover {
-  transform: scale(1.02);
+.imageWrapper:hover .popupImage {
+  animation-play-state: paused;
 }
 
 .closeButton {
   position: absolute;
-  top: 6px;
-  right: 10px;
-  background: transparent !important;
-  border: none !important;
-  color: #000000;
-  font-size: 22px;
-  font-weight: 300;
+  top: -6px;
+  right: -6px;
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+  border-radius: 50% !important;
+  color: #111111;
+  font-size: 13px;
+  font-weight: 400;
   cursor: pointer;
   z-index: 10001;
   padding: 0 !important;
   margin: 0 !important;
-  width: auto !important;
-  height: auto !important;
-  box-shadow: none !important;
+  width: 22px !important;
+  height: 22px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16) !important;
   outline: none !important;
   line-height: 1;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .closeButton:hover {
-  opacity: 0.6;
+  opacity: 0.8;
+  transform: scale(1.1);
 }
 
 .closeButton:active {
   transform: scale(0.95);
 }
 
-@keyframes fadeInCenter {
+@keyframes fadeInCorner {
   from {
     opacity: 0;
-    transform: translate(-50%, -46%);
+    transform: translateY(16px) scale(0.92);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, -50%);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes idleScale {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popupImage {
+    animation: none;
   }
 }
 
 /* Mobile responsive adjustments */
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   .popupContainer {
-    max-width: 256px;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 130px;
   }
   
   .closeButton {
-    top: 4px;
-    right: 8px;
-    font-size: 18px;
+    top: -5px;
+    right: -5px;
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .popupContainer {
+    bottom: 1rem;
+    right: 1rem;
+    width: 120px;
   }
 }

@@ -13,11 +13,12 @@ export default function Popup() {
   useEffect(() => {
     setMounted(true);
     
-    if (pathname === '/') {
-      // Small delay on mount to allow other homepage components to load first
+    // Present on all pages except /sala
+    if (pathname && pathname !== '/sala' && !pathname.startsWith('/sala/')) {
+      // Small delay on mount
       const timer = setTimeout(() => {
         setIsOpen(true);
-      }, 1500);
+      }, 800);
       return () => clearTimeout(timer);
     } else {
       setIsOpen(false);
@@ -31,8 +32,8 @@ export default function Popup() {
     setIsOpen(false);
   };
 
-  // Avoid SSR hydration issues or rendering on non-home pages
-  if (!mounted || !isOpen || pathname !== '/') return null;
+  // Avoid SSR hydration issues or rendering on /sala
+  if (!mounted || !isOpen || !pathname || pathname === '/sala' || pathname.startsWith('/sala/')) return null;
 
   return (
     <div className={styles.popupContainer}>
@@ -45,13 +46,14 @@ export default function Popup() {
         &times;
       </button>
       <TransitionLink 
-        href="/evento/convocatoria-abierta" 
+        href="/sala" 
         className={styles.imageWrapper}
+        onClick={() => setIsOpen(false)}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img 
-          src="/popup/POP_UP_5.png" 
-          alt="Popup Announcement" 
+          src="/espacio/SalaAlquilerBoton.PNG" 
+          alt="Alquiler Sala" 
           className={styles.popupImage}
         />
       </TransitionLink>

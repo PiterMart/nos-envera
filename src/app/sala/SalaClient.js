@@ -109,23 +109,35 @@ export default function SalaClient() {
       {/* Intro Section - Similar to EventClient.js */}
       <section className={styles.responsiveSection}>
         <div className={styles.responsiveImageContainer}>
-          <Image
-            src={IMAGES[3]}
-            alt="Sala principal - Nos Envera"
-            width={800}
-            height={1000}
-            className={styles.image}
-            priority
-          />
+          <div className={styles.dualImageWrapper}>
+            <Image
+              src="/espacio/Espacio1.JPEG"
+              alt="Espacio Nos Envera 1"
+              width={1125}
+              height={2000}
+              className={styles.image}
+              priority
+            />
+          </div>
+          <div className={styles.dualImageWrapper}>
+            <Image
+              src="/espacio/Espacio2.JPEG"
+              alt="Espacio Nos Envera 2"
+              width={1125}
+              height={2000}
+              className={styles.image}
+              priority
+            />
+          </div>
         </div>
 
         <div className={styles.textContainer}>
-          <p className={styles.paragraph} style={{ textAlign: "justify" }}>
+          <p className={styles.paragraph} style={{ textAlign: "justify", maxWidth: "25rem" }}>
             La sala es el campo de prueba donde los procesos toman cuerpo. Con equipamiento técnico y capacidad para adaptarse a distintos formatos, funciona como un dispositivo abierto, que se transforma y se adapta a lo que suceda.
           </p>
 
           <a
-            href="/RIDER TÉCNICO - NV 2026.pdf"
+            href="/espacio/ALQ_NV.pdf"
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -146,7 +158,7 @@ export default function SalaClient() {
             onMouseOver={(e) => (e.currentTarget.style.opacity = "0.8")}
             onMouseOut={(e) => (e.currentTarget.style.opacity = "1")}
           >
-            Rider Técnico
+            ALQUILER / RIDER TÉCNICO
           </a>
           <div className={styles.footerCol}>
             <div>
