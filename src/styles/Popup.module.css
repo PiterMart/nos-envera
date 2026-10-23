@@ -1,16 +1,44 @@
 .popupContainer {
   position: fixed;
-  bottom: 2rem;
-  right: 2rem;
   z-index: 99999999 !important;
-  width: 170px;
-  max-width: 35vw;
   background: transparent;
   pointer-events: auto;
-  opacity: 0;
-  animation: fadeInCorner 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   overflow: visible;
 }
+
+/* Centered appearance in the middle */
+.centered {
+  bottom: 50%;
+  right: 50%;
+  transform: translate(50%, 50%);
+  width: 270px;
+  max-width: 75vw;
+  opacity: 1;
+  animation: popInCenter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Fade out from the middle */
+.centerFadeOut {
+  bottom: 50%;
+  right: 50%;
+  transform: translate(50%, 50%) scale(0.95);
+  width: 270px;
+  max-width: 75vw;
+  opacity: 0;
+  transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1), transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+/* Final corner position with fade-in */
+.corner {
+  bottom: 2rem;
+  right: 2rem;
+  width: 170px;
+  max-width: 35vw;
+  animation: fadeInCorner 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+
 
 .imageWrapper {
   display: block;
@@ -64,7 +92,15 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16) !important;
   outline: none !important;
   line-height: 1;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease, width 0.3s ease, height 0.3s ease;
+}
+
+.centered .closeButton {
+  width: 26px !important;
+  height: 26px !important;
+  font-size: 15px;
+  top: -4px;
+  right: -4px;
 }
 
 .closeButton:hover {
@@ -76,12 +112,23 @@
   transform: scale(0.95);
 }
 
-@keyframes fadeInCorner {
-  from {
+@keyframes popInCenter {
+  0% {
     opacity: 0;
-    transform: translateY(16px) scale(0.92);
+    transform: translate(50%, 50%) scale(0.85);
   }
-  to {
+  100% {
+    opacity: 1;
+    transform: translate(50%, 50%) scale(1);
+  }
+}
+
+@keyframes fadeInCorner {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  100% {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
@@ -97,6 +144,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .popupContainer {
+    transition: none;
+  }
   .popupImage {
     animation: none;
   }
@@ -104,12 +154,28 @@
 
 /* Mobile responsive adjustments */
 @media (max-width: 768px) {
-  .popupContainer {
+  .corner {
     bottom: 1.25rem;
     right: 1.25rem;
     width: 130px;
   }
   
+  .centered,
+  .centerFadeOut {
+    bottom: 50%;
+    right: 50%;
+    transform: translate(50%, 50%);
+    width: 230px;
+    max-width: 80vw;
+  }
+  
+  .centered .closeButton,
+  .centerFadeOut .closeButton {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 14px;
+  }
+
   .closeButton {
     top: -5px;
     right: -5px;
@@ -120,9 +186,20 @@
 }
 
 @media (max-width: 480px) {
-  .popupContainer {
+  .corner {
     bottom: 1rem;
     right: 1rem;
     width: 120px;
   }
+
+  .centered,
+  .centerFadeOut {
+    bottom: 50%;
+    right: 50%;
+    transform: translate(50%, 50%);
+    width: 200px;
+    max-width: 85vw;
+  }
 }
+
+
