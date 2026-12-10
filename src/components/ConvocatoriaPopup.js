@@ -26,7 +26,7 @@ export default function ConvocatoriaPopup() {
       const openTimer = setTimeout(() => {
         setPhase(isHome ? 'center' : 'corner');
         setIsOpen(true);
-      }, 800);
+      }, 3000);
 
       return () => clearTimeout(openTimer);
     } else {
