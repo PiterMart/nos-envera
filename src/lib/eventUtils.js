@@ -305,6 +305,10 @@ export const normalizeEventDoc = (docData, docId) => {
   const purchaseLink =
     typeof rawPurchaseLink === "string" ? rawPurchaseLink.trim() : "";
 
+  const rawFormulario = docData.formulario || "";
+  const formulario =
+    typeof rawFormulario === "string" ? rawFormulario.trim() : "";
+
   const dates = Array.isArray(docData.dates)
     ? docData.dates
         .map(parseDateEntry)
@@ -334,6 +338,7 @@ export const normalizeEventDoc = (docData, docId) => {
     address: docData.address || "",
     googleMapsLink: docData.googleMapsLink || "",
     purchaseLink,
+    formulario,
     videoLink,
     pdfLink,
     slug: docData.slug || docId,

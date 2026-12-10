@@ -318,9 +318,11 @@ export default function EventClient({ performance }) {
             </div>
           ) : null}
 
-          {(performance.address || performance.googleMapsLink || ((!enriched?.hasPerDatePurchaseLinks && performance.purchaseLink) || performance.pdfLink)) ? (
+          {(performance.address || performance.googleMapsLink || ((!enriched?.hasPerDatePurchaseLinks && performance.purchaseLink) || performance.formulario || performance.pdfLink)) ? (
             <div style={{ textAlign: "left", alignSelf: "flex-start" }}>
-              <h2 style={{ fontSize: "1.1rem", textTransform: "uppercase", letterSpacing: "0.5px", textAlign: "left" }}>Ubicación</h2>
+              {(performance.address || performance.googleMapsLink) ? (
+                <h2 style={{ fontSize: "1.1rem", textTransform: "uppercase", letterSpacing: "0.5px", textAlign: "left" }}>Ubicación</h2>
+              ) : null}
               {performance.address ? (
                 <p style={{ color: "#444", marginTop: "0.5rem", textAlign: "left" }}>{performance.address}</p>
               ) : null}
@@ -344,7 +346,7 @@ export default function EventClient({ performance }) {
                   Ver en Google Maps
                 </a>
               ) : null}
-              {((!enriched?.hasPerDatePurchaseLinks && performance.purchaseLink) || performance.pdfLink) ? (
+              {((!enriched?.hasPerDatePurchaseLinks && performance.purchaseLink) || performance.formulario || performance.pdfLink) ? (
                 <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", marginTop: "0.75rem" }}>
                   {(!enriched?.hasPerDatePurchaseLinks && performance.purchaseLink) ? (
                     <a
@@ -364,6 +366,26 @@ export default function EventClient({ performance }) {
                       }}
                     >
                       COMPRAR ENTRADAS
+                    </a>
+                  ) : null}
+                  {performance.formulario ? (
+                    <a
+                      href={performance.formulario}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: "inline-block",
+                        padding: "0.6rem 1.2rem",
+                        backgroundColor: "#111",
+                        color: "#fff",
+                        textDecoration: "none",
+                        letterSpacing: "0.5px",
+                        fontSize: "0.85rem",
+                        textTransform: "uppercase",
+                        textAlign: "left",
+                      }}
+                    >
+                      Formulario de inscripción
                     </a>
                   ) : null}
                   {performance.pdfLink ? (

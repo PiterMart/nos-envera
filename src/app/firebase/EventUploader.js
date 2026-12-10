@@ -36,6 +36,7 @@ export default function EventUploader() {
     slug: "",
     event_type: [],
     purchase_link: "",
+    formulario: "",
     video_link: "",
     pdf_link: "",
   });
@@ -289,6 +290,7 @@ export default function EventUploader() {
             ? data.event_type.filter((type) => eventTypeOptions.includes(type))
             : [],
           purchase_link: data.purchase_link || data.purchaseLink || "",
+          formulario: data.formulario || "",
           video_link: data.video_link || "",
           pdf_link: data.pdf_link || data.pdfLink || "",
         });
@@ -397,6 +399,9 @@ export default function EventUploader() {
         sanitizedDates.find((d) => d.purchase_link)?.purchase_link ||
         (typeof formData.purchase_link === "string" ? formData.purchase_link.trim() : "");
 
+      const formularioSanitized =
+        typeof formData.formulario === "string" ? formData.formulario.trim() : "";
+
       const videoLinkSanitized =
         typeof formData.video_link === "string" ? formData.video_link.trim() : "";
 
@@ -420,6 +425,7 @@ export default function EventUploader() {
         receptionDate: null,
         receptionTime: "",
         purchase_link: purchaseLinkSanitized,
+        formulario: formularioSanitized,
         video_link: videoLinkSanitized,
       };
 
@@ -949,6 +955,7 @@ const uploadImages = async (eventId) => {
       slug: "",
       event_type: [],
       purchase_link: "",
+      formulario: "",
       video_link: "",
       pdf_link: "",
     });
@@ -1055,6 +1062,9 @@ const uploadImages = async (eventId) => {
         sanitizedDates.find((d) => d.purchase_link)?.purchase_link ||
         (typeof formData.purchase_link === "string" ? formData.purchase_link.trim() : "");
 
+      const formularioSanitized =
+        typeof formData.formulario === "string" ? formData.formulario.trim() : "";
+
       const videoLinkSanitized =
         typeof formData.video_link === "string" ? formData.video_link.trim() : "";
 
@@ -1078,6 +1088,7 @@ const uploadImages = async (eventId) => {
         receptionDate: null,
         receptionTime: "",
         purchase_link: purchaseLinkSanitized,
+        formulario: formularioSanitized,
         video_link: videoLinkSanitized,
       };
   
@@ -1413,6 +1424,26 @@ const uploadImages = async (eventId) => {
           />
           <p className={styles.helpText}>
             Agrega un enlace donde los asistentes puedan adquirir entradas.
+          </p>
+        </div>
+        <div className={styles.inputGroup}>
+          <label htmlFor="event-formulario" className={styles.subtitle}>
+            Formulario
+          </label>
+          <input
+            id="event-formulario"
+            name="formulario"
+            type="url"
+            placeholder="https://..."
+            autoCorrect="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            aria-describedby="event-formulario-help"
+            value={formData.formulario || ""}
+            onChange={(e) => setFormData({ ...formData, formulario: e.target.value })}
+          />
+          <p id="event-formulario-help" className={styles.helpText}>
+            Agrega un enlace al formulario de inscripción del evento.
           </p>
         </div>
         <div className={styles.inputGroup}>

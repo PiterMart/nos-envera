@@ -6,7 +6,7 @@ import LoadingProvider from "../components/LoadingProvider";
 import PageTransitionProvider from "../components/PageTransitionProvider";
 import PageTransitionWrapper from "../components/PageTransitionWrapper";
 import ScrollToTop from "../components/ScrollToTop";
-import Popup from "../components/Popup";
+import ConvocatoriaPopup from "../components/ConvocatoriaPopup";
 
 export const metadata = {
   title: {
@@ -85,7 +85,7 @@ export default function RootLayout({ children }) {
                 </div>
               </main>
             </div>
-            <Popup />
+            <ConvocatoriaPopup />
           </PageTransitionProvider>
         </LoadingProvider>
       </body>
