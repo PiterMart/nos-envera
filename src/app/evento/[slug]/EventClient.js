@@ -82,7 +82,7 @@ export default function EventClient({ performance }) {
       .filter(Boolean);
 
     const year = formatDate(firstDate?.date)?.split(" ").pop() || null;
-    const hasPerDatePurchaseLinks = formattedDates.some((d) => Boolean(d.purchaseLink));
+    const hasPerDatePurchaseLinks = !performance.hideDates && formattedDates.some((d) => Boolean(d.purchaseLink));
 
     return {
       ...performance,
@@ -282,7 +282,7 @@ export default function EventClient({ performance }) {
             </div>
           ) : null}
 
-          {enriched?.formattedDates?.length ? (
+          {!performance.hideDates && enriched?.formattedDates?.length ? (
             <div style={{ textAlign: "left", alignSelf: "flex-start" }}>
               <h2 style={{ fontSize: "1.1rem", textTransform: "uppercase", letterSpacing: "0.5px", textAlign: "left" }}>Fechas</h2>
               <ul style={{ listStyle: "none", padding: 0, margin: "0.5rem 0 0 0", display: "flex", flexDirection: "column", gap: "1rem", textAlign: "left" }}>

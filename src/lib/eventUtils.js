@@ -335,6 +335,7 @@ export const normalizeEventDoc = (docData, docId) => {
     artists: normalizeArrayOfPeople(docData.artists),
     directors: normalizeArrayOfPeople(docData.directors),
     dates,
+    hideDates: Boolean(docData.hideDates),
     address: docData.address || "",
     googleMapsLink: docData.googleMapsLink || "",
     purchaseLink,

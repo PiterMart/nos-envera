@@ -31,6 +31,7 @@ export default function EventUploader() {
     directors: [],
     artists: [],
     dates: [{ date: null, time: "", purchase_link: "" }],
+    hideDates: false,
     address: "",
     googleMapsLink: "",
     slug: "",
@@ -283,6 +284,7 @@ export default function EventUploader() {
               : [{ date: null, time: "", purchase_link: "" }],
           directors: fallbackDirectors,
           artists: fallbackArtists,
+          hideDates: Boolean(data.hideDates),
           address: data.address || "",
           googleMapsLink: data.googleMapsLink || "",
           slug: data.slug || generateSlug(data.name),
@@ -418,6 +420,7 @@ export default function EventUploader() {
           time: entry.time,
           purchase_link: entry.purchase_link,
         })),
+        hideDates: Boolean(formData.hideDates),
         directors: directorsSanitized,
         artists: artistsSanitized,
         openingDate: null,
@@ -950,6 +953,7 @@ const uploadImages = async (eventId) => {
       directors: [],
       artists: [],
       dates: [{ date: null, time: "", purchase_link: "" }],
+      hideDates: false,
       address: "",
       googleMapsLink: "",
       slug: "",
@@ -1081,6 +1085,7 @@ const uploadImages = async (eventId) => {
           time: entry.time,
           purchase_link: entry.purchase_link,
         })),
+        hideDates: Boolean(formData.hideDates),
         directors: directorsSanitized,
         artists: artistsSanitized,
         openingDate: null,
@@ -1328,6 +1333,24 @@ const uploadImages = async (eventId) => {
       <div>
         <h3 style={{ margin: '0 0 1rem 0', fontSize: '1.2rem', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '1px' }}>Fechas y horarios</h3>
         <div className={styles.artistInfoContainer}>
+          <div className={styles.inputGroup} style={{ paddingBottom: '0.75rem', borderBottom: '1px solid #eee' }}>
+            <p className={styles.subtitle}>VISIBILIDAD DE FECHAS</p>
+            <label htmlFor="event-hide-dates" style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}>
+              <input
+                id="event-hide-dates"
+                name="hideDates"
+                type="checkbox"
+                checked={Boolean(formData.hideDates)}
+                onChange={(e) => setFormData({ ...formData, hideDates: e.target.checked })}
+                aria-describedby="event-hide-dates-help"
+                style={{ cursor: 'pointer', accentColor: '#000' }}
+              />
+              <span>Ocultar sección de Fechas en la página del evento</span>
+            </label>
+            <p id="event-hide-dates-help" className={styles.helpText}>
+              Activa esta opción para mantener las fechas internamente sin mostrar la sección &quot;Fechas&quot; en el sitio.
+            </p>
+          </div>
           {(formData.dates || []).map((schedule, index) => (
             <div key={`schedule-${index}`} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', paddingBottom: '1rem', borderBottom: index < (formData.dates || []).length - 1 ? '1px solid #eee' : 'none' }}>
               <div className={styles.profileAndBasicInfoRow}>
